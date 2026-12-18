@@ -53,4 +53,7 @@ Route::middleware("auth")->group(function () {
     Route::get('/uasnav/edit', [UasController::class, 'uasnav_edit']);
     Route::post('/uasnav/edit_simpan', [UasController::class, 'uasnav_edit_simpan']);
     Route::get('/uasnav/hapus', [UasController::class, 'uasnav_hapus']);
+
+    // Tugas 5: halaman admin yang hanya menampilkan gambar dari tbpost
+    Route::get('/gambar', [AdminController::class, 'gambar'])->name('gambar');
 });

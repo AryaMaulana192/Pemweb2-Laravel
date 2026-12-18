@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Tbmenu;
+use App\Models\Tbpost;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -114,5 +115,17 @@ class AdminController extends Controller
         $menu->delete();
 
         return redirect('/menunav')->with('sukses', 'Menu berhasil dihapus.');
+    }
+
+    // Halaman admin yang hanya menampilkan gambar dari tabel tbpost
+    public function gambar()
+    {
+        $posts = Tbpost::query()
+            ->whereNotNull('gambar')
+            ->where('gambar', '<>', '')
+            ->orderBy('id_post')
+            ->get(['id_post', 'judul_post', 'gambar']);
+
+        return view('gambar', compact('posts'));
     }
 }
