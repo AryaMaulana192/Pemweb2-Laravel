@@ -41,13 +41,13 @@ class TbpostGambarSeeder extends Seeder
                 'Sawah Tegalalang, Bali',
                 'Gunung Merapi, DI Yogyakarta',
                 'Pantai Pink, Nusa Tenggara Timur',
-                'Air Terjun Sekumpul, Bali',
+                'Air Terjun Gitgit, Bali',
                 'Danau Beratan, Bali',
                 'Gunung Semeru, Jawa Timur',
                 'Pantai Tanjung Tinggi, Bangka Belitung',
                 'Lembah Harau, Sumatera Barat',
                 'Danau Sentani, Papua',
-                'Gunung Prau, Dieng Jawa Tengah',
+                'Bukit Sikunir, Dieng Jawa Tengah',
                 'Pantai Ora, Maluku',
             ];
 
