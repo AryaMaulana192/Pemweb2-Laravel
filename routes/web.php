@@ -5,6 +5,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\CobaController;
 use App\Http\Controllers\UasController;
+use App\Http\Controllers\WisataController;
 use Illuminate\Support\Facades\Route;
 
 Route::get("/", function () {
@@ -53,6 +54,14 @@ Route::middleware("auth")->group(function () {
     Route::get('/uasnav/edit', [UasController::class, 'uasnav_edit']);
     Route::post('/uasnav/edit_simpan', [UasController::class, 'uasnav_edit_simpan']);
     Route::get('/uasnav/hapus', [UasController::class, 'uasnav_hapus']);
+
+    // Menu Wisata: CRUD destinasi wisata, pengganti Menu Subbidang
+    Route::get('/wisata', [WisataController::class, 'wisata'])->name('wisata');
+    Route::get('/wisata/tambah', [WisataController::class, 'wisata_tambah']);
+    Route::post('/wisata/tambah_simpan', [WisataController::class, 'wisata_tambah_simpan']);
+    Route::get('/wisata/edit', [WisataController::class, 'wisata_edit']);
+    Route::post('/wisata/edit_simpan', [WisataController::class, 'wisata_edit_simpan']);
+    Route::get('/wisata/hapus', [WisataController::class, 'wisata_hapus']);
 
     // Tugas 5: halaman admin yang hanya menampilkan gambar dari tbpost
     Route::get('/gambar', [AdminController::class, 'gambar'])->name('gambar');

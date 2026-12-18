@@ -9,37 +9,46 @@ use Illuminate\Support\Facades\Schema;
 class TbpostGambarSeeder extends Seeder
 {
     /**
-     * Lengkapi kolom gambar pada tabel tbpost sampai terisi semua.
+     * Lengkapi kolom gambar pada tabel tbpost dengan gambar pemandangan
+     * wisata alam Indonesia yang berbeda-beda untuk setiap baris.
      *
      * Jalankan dengan:
      * php artisan db:seed --class=TbpostGambarSeeder
      */
     public function run(): void
     {
-        // File gambar tersedia di folder public/images/post.
-        $daftarGambar = [
-            'images/post/gambar-1.jpg',
-            'images/post/gambar-2.jpg',
-            'images/post/gambar-3.jpg',
-            'images/post/gambar-4.jpg',
-            'images/post/gambar-5.jpg',
-            'images/post/gambar-6.jpg',
-            'images/post/gambar-7.jpg',
-            'images/post/gambar-8.jpg',
-        ];
+        // 22 file gambar wisata tersedia di folder public/images/post.
+        $daftarGambar = [];
+        for ($i = 1; $i <= 22; $i++) {
+            $daftarGambar[] = "images/post/wisata-{$i}.jpg";
+        }
 
-        // Bila tabel masih kosong, buat data post contoh yang gambarnya
-        // langsung terisi, supaya halaman gambar tidak tampil kosong.
+        // Bila tabel masih kosong, buat data post contoh bertema wisata
+        // Indonesia yang gambarnya langsung terisi berbeda-beda.
         if (DB::table('tbpost')->count() === 0) {
             $judulPost = [
-                'Mengenal Framework Laravel',
-                'Routing dan Controller pada Laravel',
-                'Menampilkan Data dengan Blade',
-                'Migration dan Seeder Database',
-                'Membuat Halaman Admin',
-                'Mengelola Gambar pada Postingan',
-                'Template AdminLTE untuk Dashboard',
-                'CRUD Menu Navigasi',
+                'Gunung Bromo, Jawa Timur',
+                'Candi Borobudur, Jawa Tengah',
+                'Raja Ampat, Papua Barat Daya',
+                'Danau Toba, Sumatera Utara',
+                'Pantai Kuta, Bali',
+                'Kawah Ijen, Jawa Timur',
+                'Air Terjun Tumpak Sewu, Jawa Timur',
+                'Gunung Rinjani, Nusa Tenggara Barat',
+                'Pulau Komodo, Nusa Tenggara Timur',
+                'Danau Kelimutu, Nusa Tenggara Timur',
+                'Pantai Uluwatu, Bali',
+                'Sawah Tegalalang, Bali',
+                'Gunung Merapi, DI Yogyakarta',
+                'Pantai Pink, Nusa Tenggara Timur',
+                'Air Terjun Sekumpul, Bali',
+                'Danau Beratan, Bali',
+                'Gunung Semeru, Jawa Timur',
+                'Pantai Tanjung Tinggi, Bangka Belitung',
+                'Lembah Harau, Sumatera Barat',
+                'Danau Sentani, Papua',
+                'Gunung Prau, Dieng Jawa Tengah',
+                'Pantai Ora, Maluku',
             ];
 
             $kolom = Schema::getColumnListing('tbpost');
@@ -47,7 +56,7 @@ class TbpostGambarSeeder extends Seeder
             foreach ($judulPost as $indeks => $judul) {
                 $data = [
                     'judul_post' => $judul,
-                    'isi_post' => 'Isi postingan tentang '.$judul.'.',
+                    'isi_post' => 'Pemandangan wisata alam Indonesia: '.$judul.'.',
                     'tgl_post' => now()->toDateString(),
                     'id_kategori' => 1,
                     'status' => 1,
@@ -59,22 +68,19 @@ class TbpostGambarSeeder extends Seeder
             }
         }
 
-        // Isi gambar untuk baris yang kolom gambarnya masih kosong atau
-        // menunjuk ke file yang tidak ada di folder public.
+        // Setiap baris diberi gambar wisata yang berbeda sesuai urutannya,
+        // sehingga tidak ada gambar yang sama pada halaman Gambar Post.
+        // Bila jumlah baris lebih dari 22, daftar gambar diulang dari awal.
         $posts = DB::table('tbpost')->orderBy('id_post')->get();
         $diperbarui = 0;
 
         foreach ($posts as $indeks => $post) {
-            $gambar = trim((string) ($post->gambar ?? ''));
-            $fileAda = $gambar !== ''
-                && (str_starts_with($gambar, 'http://')
-                    || str_starts_with($gambar, 'https://')
-                    || file_exists(public_path($gambar)));
+            $gambarBaru = $daftarGambar[$indeks % count($daftarGambar)];
 
-            if (! $fileAda) {
+            if (($post->gambar ?? '') !== $gambarBaru) {
                 DB::table('tbpost')
                     ->where('id_post', $post->id_post)
-                    ->update(['gambar' => $daftarGambar[$indeks % count($daftarGambar)]]);
+                    ->update(['gambar' => $gambarBaru]);
 
                 $diperbarui++;
             }
@@ -85,7 +91,8 @@ class TbpostGambarSeeder extends Seeder
             ->whereNotNull('gambar')
             ->where('gambar', '<>', '')
             ->count();
+        $berbeda = DB::table('tbpost')->distinct()->count('gambar');
 
-        $this->command?->info("Kolom gambar tbpost terisi {$terisi} dari {$total} baris ({$diperbarui} baris diperbarui).");
+        $this->command?->info("Kolom gambar tbpost terisi {$terisi} dari {$total} baris, {$berbeda} gambar berbeda ({$diperbarui} baris diperbarui).");
     }
 }

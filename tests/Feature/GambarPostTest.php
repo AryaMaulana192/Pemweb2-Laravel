@@ -25,7 +25,7 @@ class GambarPostTest extends TestCase
             'tgl_post' => '2026-12-18',
             'id_kategori' => 1,
             'status' => 1,
-            'gambar' => 'images/post/gambar-1.jpg',
+            'gambar' => 'images/post/wisata-1.jpg',
         ]);
         Tbpost::create([
             'judul_post' => 'Postingan Tanpa Gambar',
@@ -41,7 +41,7 @@ class GambarPostTest extends TestCase
         $this->actingAs($user)->get('/gambar')
             ->assertOk()
             ->assertSee('Gambar Post')
-            ->assertSee('images/post/gambar-1.jpg', false)
+            ->assertSee('images/post/wisata-1.jpg', false)
             ->assertDontSee('Isi postingan pertama.');
     }
 
@@ -60,5 +60,6 @@ class GambarPostTest extends TestCase
 
         $this->assertSame(0, Tbpost::whereNull('gambar')->orWhere('gambar', '')->count());
         $this->assertNotEmpty(Tbpost::first()->gambar);
+        $this->assertSame(Tbpost::count(), Tbpost::distinct()->count('gambar'));
     }
 }

@@ -461,9 +461,9 @@
                 </a>
               </li>
               <li class="nav-item">
-                <a href="{{ url('/uasnav') }}" class="nav-link {{ request()->is('uasnav*') ? 'active' : '' }}">
-                  <i class="nav-icon bi bi-list-ul"></i>
-                  <p>Menu Subbidang</p>
+                <a href="{{ url('/wisata') }}" class="nav-link {{ request()->is('wisata*') ? 'active' : '' }}">
+                  <i class="nav-icon bi bi-geo-alt"></i>
+                  <p>Menu Wisata</p>
                 </a>
               </li>
               <li class="nav-item">
